@@ -81,7 +81,7 @@ Button.Size = UDim2.new(0, 120, 0, 50)
 Button.Position = UDim2.new(0, 20, 0, 20)
 Button.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 Button.TextColor3 = Color3.fromRGB(255, 255, 255)
-Button.Text = "Toggle Invis"
+Button.Text = "Toggle desync"
 Button.Parent = ScreenGui
 
 -- ARRASQUE DEL BOTÓN (PC + MÓVIL)
