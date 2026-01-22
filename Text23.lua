@@ -1,6 +1,7 @@
 local Players = game:GetService("Players")
 local plr = Players.LocalPlayer
 local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
 
 local invisOn = false
 local savedPos = nil
@@ -84,10 +85,10 @@ Button.TextColor3 = Color3.fromRGB(255, 255, 255)
 Button.Text = "Toggle desync"
 Button.Parent = ScreenGui
 
--- ARRASQUE DEL BOTÓN (PC + MÓVIL)
-local dragging = false
-local dragStart = nil
-local startPos = nil
+-- ==========================
+-- Drag seguro (copiado del segundo script)
+-- ==========================
+local dragging, dragInput, dragStart, startPos
 
 Button.InputBegan:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -105,15 +106,19 @@ end)
 
 Button.InputChanged:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-		if dragging then
-			RunService.RenderStepped:Connect(function()
-				if dragging and input.Position then
-					local delta = input.Position - dragStart
-					Button.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
-												startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-				end
-			end)
-		end
+		dragInput = input
+	end
+end)
+
+UIS.InputChanged:Connect(function(input)
+	if input == dragInput and dragging then
+		local delta = input.Position - dragStart
+		Button.Position = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
 	end
 end)
 
